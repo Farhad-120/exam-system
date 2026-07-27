@@ -1,0 +1,34 @@
+import jwt from "jsonwebtoken";
+
+
+const SECRET =
+process.env.JWT_SECRET!;
+
+
+
+export function createToken(data:any){
+
+
+return jwt.sign(
+data,
+SECRET,
+{
+expiresIn:"7d"
+}
+);
+
+
+}
+
+
+
+export function verifyToken(
+token:string
+){
+
+return jwt.verify(
+token,
+SECRET
+);
+
+}
