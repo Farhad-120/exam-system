@@ -42,6 +42,17 @@ export default function LoginPage() {
       return;
     }
 
+    console.log("LOGIN RESPONSE:", data);
+
+    // ✅ Fix: id বা _id যেকোনো Key থাকলেই Save হবে
+    const studentId = data.user?.id || data.user?._id;
+
+    if (studentId) {
+      localStorage.setItem("studentId", studentId);
+    } else {
+      console.warn("studentId পাওয়া যায়নি! data.user Check করো:", data.user);
+    }
+
     alert("Login Successful");
 
     router.push("/dashboard");
@@ -83,6 +94,17 @@ export default function LoginPage() {
           </button>
 
         </form>
+
+        <p className="text-center text-sm text-gray-500 mt-5">
+          একাউন্ট নেই?{" "}
+          <a
+          
+            href="/register"
+            className="text-blue-600 font-semibold hover:underline"
+          >
+            Registration করুন
+          </a>
+        </p>
 
       </div>
 

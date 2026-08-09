@@ -14,7 +14,7 @@ export default function CertificatePage({
     async function load() {
       const { id } = await params;
 
-      const res = await fetch(`/api/admin/results/${id}`);
+      const res = await fetch(`/api/verify/${id}`);
       const data = await res.json();
 
       if (data.success) {

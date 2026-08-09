@@ -181,6 +181,9 @@ export default function ExamAttemptPage() {
         return;
       }
 
+      // ✅ Warning বন্ধ করে দেওয়া, Redirect করার আগে
+      window.onbeforeunload = null;
+
       alert("Exam Submitted");
 
       router.push(`/result/${data.result._id}`);

@@ -87,8 +87,9 @@ export async function POST(req: NextRequest) {
     else if (percentage >= 40) grade = "C";
     else if (percentage >= 33) grade = "D";
 
+    // ✅ Fix: marks (সংখ্যা) না, percentage দিয়ে Compare করা হচ্ছে
     const status =
-      marks >= exam.passingMarks ? "Pass" : "Fail";
+      percentage >= exam.passingMarks ? "Pass" : "Fail";
 
     const certificateId = crypto.randomUUID();
 

@@ -117,7 +117,12 @@ export default function QuestionsPage() {
         <h1 className="text-3xl font-bold">
           Question Bank
         </h1>
-
+        <Link
+          href="/admin/questions/import"
+          className="bg-green-600 text-white px-5 py-3 rounded-lg"
+        >
+          📥 Bulk Import
+        </Link>
         <Link
           href="/admin/questions/add"
           className="bg-blue-600 text-white px-5 py-3 rounded-lg"
