@@ -2,15 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Question from "@/models/Question";
 
-// Get Single Question
+// ============================
+// GET Single Question
+// ============================
+
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
 
-    const question = await Question.findById(params.id);
+    const { id } = await params;
+
+    const question = await Question.findById(id);
 
     if (!question) {
       return NextResponse.json(
@@ -29,7 +34,7 @@ export async function GET(
       question,
     });
   } catch (error) {
-    console.error(error);
+    console.error("GET Question Error:", error);
 
     return NextResponse.json(
       {
@@ -43,20 +48,28 @@ export async function GET(
   }
 }
 
-// Update Question
+// ============================
+// UPDATE Question
+// ============================
+
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
 
+    const { id } = await params;
+
     const body = await req.json();
 
     const question = await Question.findByIdAndUpdate(
-      params.id,
+      id,
       body,
-      { new: true }
+      {
+        new: true,
+        runValidators: true,
+      }
     );
 
     if (!question) {
@@ -76,7 +89,7 @@ export async function PUT(
       question,
     });
   } catch (error) {
-    console.error(error);
+    console.error("PUT Question Error:", error);
 
     return NextResponse.json(
       {
@@ -90,17 +103,20 @@ export async function PUT(
   }
 }
 
-// Delete Question
+// ============================
+// DELETE Question
+// ============================
+
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectDB();
 
-    const question = await Question.findByIdAndDelete(
-      params.id
-    );
+    const { id } = await params;
+
+    const question = await Question.findByIdAndDelete(id);
 
     if (!question) {
       return NextResponse.json(
@@ -119,7 +135,7 @@ export async function DELETE(
       message: "Question deleted successfully",
     });
   } catch (error) {
-    console.error(error);
+    console.error("DELETE Question Error:", error);
 
     return NextResponse.json(
       {

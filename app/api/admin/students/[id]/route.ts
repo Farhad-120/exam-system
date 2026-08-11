@@ -31,7 +31,7 @@ export async function GET(
     }
 
     const results = await Result.find({
-      studentId: id,
+      studentId: id as any,
     }).sort({
       createdAt: -1,
     });
